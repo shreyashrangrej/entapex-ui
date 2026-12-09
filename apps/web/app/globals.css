@@ -4,6 +4,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* shadcn/tailwind.css restricts data-selected to [data-selected="true"] inside :where(), which misses ui-sdk's boolean data-selected and loses specificity ties. */
+@custom-variant data-selected (&[data-selected]:not([data-selected="false"]));
 
 @theme inline {
   --color-background: var(--background);
@@ -226,15 +228,28 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground transition-[background-color,color] duration-300;
+    @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
+    /* Keep the scrollbar's space when a page is short or a modal locks scroll, so nothing slides sideways. */
+    scrollbar-gutter: stable;
   }
   h1,
   h2,
   h3 {
     @apply font-heading;
+  }
+}
+
+/* One width for the header, every page and the footer, so their edges line up on big screens. */
+@utility site-width {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
   }
 }
 

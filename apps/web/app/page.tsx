@@ -22,12 +22,12 @@ const MOTION = [
 ];
 
 const reveal =
-  "animate-in fade-in slide-in-from-bottom-2 fill-mode-backwards duration-500 ease-snappy";
+  "animate-in fade-in slide-in-from-bottom-2 fill-mode-backwards duration-500 ease-snappy transition-none";
 
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
-      <section className="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16 lg:pt-24">
+      <section className="site-width grid gap-12 pt-14 pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16 lg:pt-24">
         <div className="flex min-w-0 flex-col items-start gap-6">
           <p className={`${reveal} font-mono text-muted-foreground text-xs`}>
             EntApex UI 0.1 · built on @ui-sdk/react
@@ -65,7 +65,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="components" className="border-t">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="site-width grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
           <div className="flex flex-col gap-3">
             <h2 id="components" className="font-semibold text-2xl tracking-tight">
               {library.length} components
@@ -101,7 +101,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="motion" className="border-t">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+        <div className="site-width grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
           <div className="flex flex-col gap-3">
             <h2 id="motion" className="font-semibold text-2xl tracking-tight">
               Motion, measured

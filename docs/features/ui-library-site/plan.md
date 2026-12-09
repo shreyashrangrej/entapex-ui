@@ -21,11 +21,19 @@ Spec: ./spec.md
   - Variables and presets in `globals.css`, `lib/look.ts`, `components/customizer.tsx` in the header. The saved look is applied by an inline `<head>` script (`next/script` beforeInteractive ran after first paint under the App Router, so it flashed). Theme-reveal view-transition CSS is now scoped to `.theme-switching` so look changes keep the default cross-fade.
 - [x] T9 (web-ui) Code blocks (user: "use ui-sdk for code blocks, nicely styled"): server-side syntax highlighting with shiki (light and dark themes), inside a ui-sdk ScrollArea, with a ui-sdk Button + Tooltip copy action and line numbers. Covers AC3, AC10. Done when: `pnpm check` passes.
   - `lib/highlight.ts` (shiki 4, vitesse light/dark, `"use cache"`), `components/kit/scroll-area.tsx` (moved here from batch D), `CopyButton` is a ui-sdk TooltipTrigger, CSS-counter line numbers. Registry gained Layout and Utilities categories and one file per batch (`lib/registry-batches/`) so batches T10–T13 can run in parallel without editing the same file.
-- [ ] T10 (web-ui) Remaining ui-sdk components, batch A (forms): password-input, number-input, otp-input, file-input, token-input, rating, label, toggle, combobox, autocomplete, listbox. Covers AC2, AC4.
-- [ ] T11 (web-ui) Batch B (pickers): combobox, autocomplete, calendar, date-input, date-picker, time-input, color-picker. Covers AC2, AC4.
-- [ ] T12 (web-ui) Batch C (navigation and actions): navigation-menu, pagination, menubar, toolbar, command, trigger-menu, tree. Covers AC2, AC4.
-- [ ] T13 (web-ui) Batch D (display and layout): collapsible, separator, meter, resizable, carousel, timeline, waterfall, image-cropper, preferences. Covers AC2, AC4.
-- [ ] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC10. Done when: `pnpm e2e` passes.
+- [x] T10 (web-ui) Remaining ui-sdk components, batch A (forms): password-input, number-input, otp-input, file-input, token-input, rating, label, listbox. Covers AC2, AC4. (Combobox and autocomplete moved to T11, where they were also listed; toggle is already in toggle-group.)
+  - 8 kit components + demos + `lib/registry-batches/a.ts`; added `relative` positioning to `TokenInputEditor` and keyboard focus ring on `ListboxItem`; verified all 8 pages in Chromium (light, dark, 375 px).
+- [x] T11 (web-ui) Batch B (pickers): combobox, autocomplete, calendar, date-input, date-picker, time-input, color-picker. Covers AC2, AC4.
+  - 7 kit components + demos + `lib/registry-batches/b.ts`; added `empty:p-0` on `listEmpty` (removing blank gap when results exist), `data-selected:outline-solid` on `ColorPickerSwatchItem` and a subtle outer ring on color thumbs; verified all 7 pages in Chromium (light, dark, 375 px).
+- [x] T12 (web-ui) Batch C (navigation and actions): navigation-menu, pagination, menubar, toolbar, command, trigger-menu, tree. Covers AC2, AC4.
+  - 7 kit components + demos + `lib/registry-batches/c.ts`; added `empty:p-0` on `CommandEmpty` and `TriggerMenuEmpty` to remove blank gap when results exist; verified all 7 pages in Chromium (light, dark, 375 px).
+- [x] T13 (web-ui) Batch D (display and layout): collapsible, separator, meter, resizable, carousel, timeline, waterfall, image-cropper, preferences. Covers AC2, AC4.
+  - 9 kit components + demos + `lib/registry-batches/d.ts`; swapped Carousel demo SVGs to theme-token inline JSX (fixing dark-mode glare), added `@container` tick thinning on `WaterfallAxis` for narrow viewports and wrapping on `ResizableDemo` code; verified all 9 pages in Chromium (light, dark, 375 px).
+- [x] T15 (web-ui) Big-screen shell: a `site-width` utility (88 rem) shared by the header, pages and footer, a wider components layout and a better sidebar. Covers AC12.
+  - Shared `site-width` utility across header/pages/footer (0 px edge alignment at 1920/1440/375 px), sticky full-viewport scrollable sidebar `ScrollArea`, compact mobile header (`0 px` overflow at 375 px), theme-toggle instant switch (`disableTransitionOnChange`, `transition-none` on `animate-in`), registry spreads + Layout/Utilities categories, and `@custom-variant data-selected` fix in `globals.css`.
+- [ ] T16 (web-ui) Layout shifts: `scrollbar-gutter: stable` on `html`, tabular numbers, and fixed sizes for anything that changes while you use it (pending buttons, copy buttons, tabs, values). Measured with a layout-shift observer while interacting with every page. Covers AC13.
+- [ ] T17 (web-ui, delegated to Gemini 4 Neon) Example screens: `/examples` with dashboard, authentication, settings and tasks, built from `components/kit`, in `app/examples/**` and `components/examples/**` only; the header gets an Examples link. Covers AC11.
+- [ ] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC13. Done when: `pnpm e2e` passes. (Moved last so it covers T15–T17, which the user asked for during the build.)
 
 ## Verification
 | Criterion | How it is checked |
@@ -40,6 +48,9 @@ Spec: ./spec.md
 | AC8 | e2e: toggle flips `.dark`; manual: circular reveal in Chromium |
 | AC9 | e2e: choosing Compact + radius 0 sets `data-style`/`data-radius` and shrinks a button's height |
 | AC10 | e2e: code block has highlighted tokens and a copy button |
+| AC11 | e2e: `/examples` links each example; each renders its h2 with no `pageerror`, also at 375 px |
+| AC12 | e2e at 1920 px: header pill, page main and footer left/right edges within 1 px |
+| AC13 | e2e: a `layout-shift` PerformanceObserver (counting shifts after input too) sums to < 0.01 while opening a dialog, switching tabs and copying code |
 
 ## Risks
 - ui-sdk is a beta (0.1.0-beta.24); APIs may change between betas, so the version is pinned.

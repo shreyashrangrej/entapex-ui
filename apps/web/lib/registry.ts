@@ -34,6 +34,8 @@ export const CATEGORIES = [
   "Overlays",
   "Navigation",
   "Display",
+  "Layout",
+  "Utilities",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -234,6 +236,18 @@ export const library: LibraryComponent[] = [
     description: "Shows how far a task has come, or that it's under way.",
     Demo: ProgressDemo,
   },
+  {
+    slug: "scroll-area",
+    name: "Scroll Area",
+    category: "Layout",
+    entry: "scroll-area",
+    description: "Native scrolling with thin overlay scrollbars that fade in while you scroll.",
+    Demo: ScrollAreaDemo,
+  },
+  ...batchA,
+  ...batchB,
+  ...batchC,
+  ...batchD,
 ];
 
 export const findComponent = (slug: string) => library.find((item) => item.slug === slug);

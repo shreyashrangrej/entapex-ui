@@ -68,7 +68,8 @@ export function Customizer() {
         className={buttonStyles({
           variant: "ghost",
           size: "sm",
-          className: "rounded-full text-muted-foreground hover:text-foreground",
+          className:
+            "rounded-full text-muted-foreground hover:text-foreground max-sm:size-(--control-h) max-sm:px-0",
         })}
       >
         <SlidersHorizontalIcon aria-hidden="true" />

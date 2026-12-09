@@ -5,21 +5,19 @@ import { useTheme } from "next-themes";
 import type { MouseEvent } from "react";
 import { Button } from "@/components/kit/button";
 
+// The latest reveal, so an older one finishing can't turn transitions back on mid-switch.
+let running: ViewTransition | undefined;
+
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   function toggle(event: MouseEvent<HTMLElement>) {
-    const next = resolvedTheme === "dark" ? "light" : "dark";
     const root = document.documentElement;
-    // Set the class ourselves so the view transition captures the new theme synchronously.
-    const apply = () => {
-      root.classList.toggle("dark", next === "dark");
-      root.style.colorScheme = next;
-      setTheme(next);
-    };
-    // No View Transitions (or less motion asked): colours fade via CSS, or switch at once.
+    // Read the DOM, not React state: a second quick click must flip what is on screen.
+    const next = root.classList.contains("dark") ? "light" : "dark";
+    // No View Transitions (or less motion asked): next-themes switches at once, transitions off.
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      apply();
+      setTheme(next);
       return;
     }
 
@@ -29,7 +27,13 @@ export function ThemeToggle() {
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
     root.classList.add("theme-switching");
-    const transition = document.startViewTransition(apply);
+    // Set the class ourselves so the view transition captures the new theme synchronously.
+    const transition = document.startViewTransition(() => {
+      root.classList.toggle("dark", next === "dark");
+      root.style.colorScheme = next;
+      setTheme(next);
+    });
+    running = transition;
     transition.ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
@@ -41,7 +45,9 @@ export function ThemeToggle() {
         },
       );
     });
-    transition.finished.finally(() => root.classList.remove("theme-switching"));
+    transition.finished.finally(() => {
+      if (running === transition) root.classList.remove("theme-switching");
+    });
   }
 
   return (

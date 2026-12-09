@@ -2,42 +2,55 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { byCategory } from "@/lib/registry";
-import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/kit/scroll-area";
+import { byCategory, library } from "@/lib/registry";
 
-function NavLink({ href, children }: { href: string; children: string }) {
-  const active = usePathname() === href;
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "block rounded-md px-3 py-1 text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground",
-        active && "bg-accent font-medium text-foreground",
-      )}
-    >
-      {children}
-    </Link>
-  );
-}
+const link =
+  "-ml-px flex w-full items-center border-l border-transparent py-1 pl-4 text-muted-foreground transition-colors duration-150 hover:border-faint hover:text-foreground aria-[current=page]:border-brand aria-[current=page]:font-medium aria-[current=page]:text-foreground";
 
 export function ComponentsNav() {
+  const pathname = usePathname();
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+
   return (
     <nav
       aria-label="Components"
-      className="sticky top-24 max-h-[calc(100dvh-7rem)] w-48 shrink-0 overflow-y-auto pb-8 text-sm max-lg:hidden"
+      className="sticky top-24 h-[calc(100dvh-6rem)] w-56 shrink-0 text-sm max-lg:hidden"
     >
-      <NavLink href="/components">Overview</NavLink>
-      {byCategory.map(({ category, items }) => (
-        <div key={category} className="mt-5 flex flex-col gap-0.5">
-          <h2 className="px-3 pb-1 font-medium font-sans text-faint text-xs">{category}</h2>
-          {items.map((item) => (
-            <NavLink key={item.slug} href={`/components/${item.slug}`}>
-              {item.name}
-            </NavLink>
+      <ScrollArea className="h-full">
+        <div className="pr-3 pb-12">
+          <Link
+            href="/components"
+            aria-current={current("/components")}
+            className="flex items-center justify-between rounded-lg px-3 py-1.5 font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+          >
+            Overview
+            <span className="text-faint text-xs tabular-nums">{library.length}</span>
+          </Link>
+          {byCategory.map(({ category, items }) => (
+            <section key={category} aria-labelledby={`nav-${category}`} className="mt-6">
+              <h2
+                id={`nav-${category}`}
+                className="mb-2 px-3 font-medium font-sans text-foreground text-xs"
+              >
+                {category}
+              </h2>
+              <ul className="ml-3 flex flex-col border-l">
+                {items.map((item) => {
+                  const href = `/components/${item.slug}`;
+                  return (
+                    <li key={item.slug} className="flex">
+                      <Link href={href} aria-current={current(href)} className={link}>
+                        {item.name}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
         </div>
-      ))}
+      </ScrollArea>
     </nav>
   );
 }

@@ -38,7 +38,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
   const next = library[index + 1];
 
   return (
-    <main className="fade-in slide-in-from-bottom-1 flex animate-in flex-col gap-8 duration-300 ease-snappy">
+    <main className="fade-in slide-in-from-bottom-1 flex animate-in flex-col gap-8 transition-none duration-300 ease-snappy">
       <header className="flex flex-col gap-3">
         <nav aria-label="Breadcrumb" className="font-mono text-muted-foreground text-xs">
           <Link href="/components" className="hover:text-foreground">
