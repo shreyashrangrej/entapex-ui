@@ -16,7 +16,7 @@ export function Accordion({
 }: KitProps<ComponentProps<typeof AccordionPrimitive>>) {
   return (
     <AccordionPrimitive
-      className={cn("w-full rounded-xl border bg-card px-4 shadow-xs", className)}
+      className={cn("w-full rounded-xl border bg-card px-(--surface-p) shadow-xs", className)}
       {...props}
     />
   );
@@ -41,7 +41,7 @@ export function AccordionTrigger({
     <AccordionHeader className="flex">
       <AccordionTriggerPrimitive
         className={cn(
-          "group flex flex-1 items-center justify-between gap-4 py-4 text-left font-medium text-sm transition-colors hover:text-brand data-disabled:opacity-50",
+          "group flex flex-1 items-center justify-between gap-4 py-(--surface-p) text-left font-medium text-(length:--control-text) transition-colors hover:text-brand data-disabled:opacity-50",
           className,
         )}
         {...props}

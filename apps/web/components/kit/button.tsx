@@ -6,7 +6,7 @@ import type { KitProps } from "./types";
 
 /** Also used to style other parts as buttons, like a dialog or menu trigger. */
 export const buttonStyles = cva(
-  "group/button relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,box-shadow,scale] duration-150 ease-snappy active:scale-97 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-wait [&_svg]:size-4 [&_svg]:shrink-0",
+  "group/button relative inline-flex font-(family-name:--control-font) shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,box-shadow,scale] duration-150 ease-snappy active:scale-97 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-wait [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -17,10 +17,10 @@ export const buttonStyles = cva(
         ghost: "hover:bg-accent",
       },
       size: {
-        sm: "h-8 rounded-md px-3 text-xs",
-        md: "h-9 rounded-lg px-4 text-sm",
-        lg: "h-11 rounded-xl px-6 text-base",
-        icon: "size-9 rounded-lg",
+        sm: "h-[calc(var(--control-h)_-_0.25rem)] rounded-md px-[calc(var(--control-px)_*_0.75)] text-xs",
+        md: "h-(--control-h) rounded-lg px-(--control-px) text-(length:--control-text)",
+        lg: "h-[calc(var(--control-h)_+_0.5rem)] rounded-xl px-[calc(var(--control-px)_*_1.5)] text-base",
+        icon: "size-(--control-h) rounded-lg",
       },
     },
     defaultVariants: { variant: "solid", size: "md" },

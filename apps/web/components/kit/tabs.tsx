@@ -41,7 +41,7 @@ export function TabsTab({
   return (
     <TabsTabPrimitive
       className={cn(
-        "relative z-10 rounded-lg px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors duration-200 hover:text-foreground data-disabled:opacity-50 data-selected:text-foreground",
+        "relative z-10 inline-flex h-[calc(var(--control-h)_-_0.5rem)] items-center rounded-lg px-[calc(var(--control-px)_*_0.75)] font-(family-name:--control-font) font-medium text-(length:--control-text) text-muted-foreground transition-colors duration-200 hover:text-foreground data-disabled:opacity-50 data-selected:text-foreground",
         className,
       )}
       {...props}

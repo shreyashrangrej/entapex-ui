@@ -21,11 +21,7 @@ export function SelectTrigger({
 }: KitProps<ComponentProps<typeof SelectTriggerPrimitive>>) {
   return (
     <SelectTriggerPrimitive
-      className={cn(
-        fieldControl,
-        "flex h-9 items-center justify-between gap-2 text-left",
-        className,
-      )}
+      className={cn(fieldControl, "flex items-center justify-between gap-2 text-left", className)}
       {...props}
     >
       <SelectValue className="truncate data-placeholder:text-faint" />
@@ -60,7 +56,7 @@ export function SelectItem({
   return (
     <SelectItemPrimitive
       className={cn(
-        "flex cursor-default select-none items-center gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm outline-none transition-colors duration-100 data-disabled:opacity-50 data-highlighted:bg-accent",
+        "flex min-h-(--item-h) cursor-default select-none items-center gap-2 rounded-md pr-8 pl-2 text-(length:--control-text) outline-none transition-colors duration-100 data-disabled:opacity-50 data-highlighted:bg-accent",
         className,
       )}
       {...props}

@@ -19,7 +19,7 @@ export function Radio({ className, ...props }: KitProps<ComponentProps<typeof Ra
   return (
     <RadioPrimitive
       className={cn(
-        "inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-faint bg-background shadow-xs transition-[border-color,background-color,scale] duration-150 ease-snappy active:scale-90 data-checked:border-brand data-checked:bg-brand data-disabled:opacity-50",
+        "inline-flex size-(--check-size) shrink-0 items-center justify-center rounded-full border border-faint bg-background shadow-xs transition-[border-color,background-color,scale] duration-150 ease-snappy active:scale-90 data-checked:border-brand data-checked:bg-brand data-disabled:opacity-50",
         className,
       )}
       {...props}

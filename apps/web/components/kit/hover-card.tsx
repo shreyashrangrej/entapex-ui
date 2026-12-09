@@ -33,7 +33,7 @@ export function HoverCardContent({
     <HoverCardContentPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "w-72 origin-(--transform-origin) rounded-xl border bg-popover p-4 text-popover-foreground text-sm shadow-lg outline-none transition-[opacity,scale,translate] duration-200 ease-snappy data-ending-style:scale-95 data-starting-style:scale-95 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "w-72 origin-(--transform-origin) rounded-xl border bg-popover p-(--surface-p) text-popover-foreground text-sm shadow-lg outline-none transition-[opacity,scale,translate] duration-200 ease-snappy data-ending-style:scale-95 data-starting-style:scale-95 data-ending-style:opacity-0 data-starting-style:opacity-0",
         className,
       )}
       {...props}

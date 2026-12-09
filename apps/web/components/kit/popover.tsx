@@ -19,7 +19,7 @@ export function PopoverContent({
     <PopoverContentPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "flex w-72 origin-(--transform-origin) flex-col gap-2 rounded-xl border bg-popover p-4 text-popover-foreground text-sm shadow-lg outline-none transition-[opacity,scale] duration-200 ease-snappy data-ending-style:scale-95 data-starting-style:scale-95 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "flex w-72 origin-(--transform-origin) flex-col gap-2 rounded-xl border bg-popover p-(--surface-p) text-popover-foreground text-sm shadow-lg outline-none transition-[opacity,scale] duration-200 ease-snappy data-ending-style:scale-95 data-starting-style:scale-95 data-ending-style:opacity-0 data-starting-style:opacity-0",
         className,
       )}
       {...props}

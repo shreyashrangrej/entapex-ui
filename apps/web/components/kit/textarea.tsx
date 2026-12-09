@@ -10,7 +10,11 @@ export function Textarea({
 }: KitProps<ComponentProps<typeof TextareaPrimitive>>) {
   return (
     <TextareaPrimitive
-      className={cn(fieldControl, "field-sizing-content min-h-20 resize-none py-2", className)}
+      className={cn(
+        fieldControl,
+        "field-sizing-content h-auto min-h-20 resize-none py-2",
+        className,
+      )}
       {...props}
     />
   );

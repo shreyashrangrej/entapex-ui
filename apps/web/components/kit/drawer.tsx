@@ -34,7 +34,7 @@ export function DrawerContent({
           aria-label="Drag to close"
           className="mx-auto mt-3 h-1.5 w-12 shrink-0 cursor-grab rounded-full bg-faint/40 active:cursor-grabbing"
         />
-        <div className="mx-auto flex w-full max-w-lg flex-col gap-4 overflow-y-auto p-6 pb-10">
+        <div className="mx-auto flex w-full max-w-lg flex-col gap-4 overflow-y-auto p-[calc(var(--surface-p)_*_1.5)] pb-10">
           {children}
         </div>
       </DrawerContentPrimitive>

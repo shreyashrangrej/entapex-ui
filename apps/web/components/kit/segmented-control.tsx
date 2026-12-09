@@ -31,7 +31,7 @@ export function SegmentedControlItem({
   return (
     <SegmentedControlItemPrimitive
       className={cn(
-        "relative z-10 inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-lg px-3 font-medium text-muted-foreground text-sm transition-colors duration-200 hover:text-foreground data-checked:text-foreground data-disabled:opacity-50 [&_svg]:size-4",
+        "relative z-10 inline-flex h-[calc(var(--control-h)_-_0.5rem)] flex-1 items-center justify-center gap-2 rounded-lg px-[calc(var(--control-px)_*_0.75)] font-(family-name:--control-font) font-medium text-(length:--control-text) text-muted-foreground transition-colors duration-200 hover:text-foreground data-checked:text-foreground data-disabled:opacity-50 [&_svg]:size-4",
         className,
       )}
       {...props}

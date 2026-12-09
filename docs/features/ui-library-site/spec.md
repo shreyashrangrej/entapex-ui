@@ -12,12 +12,14 @@ quickly (150–300 ms, eased), without motion for people who ask for less.
 
 ## Acceptance criteria
 - [ ] AC1: web `/` shows a hero (h1) with a link to the components, a live settings panel where library components work together, and a list linking every component.
-- [ ] AC2: web `/components` lists every component in the library, grouped by category (22: Button, Toggle group, Segmented control, Menu; Input, Textarea, Checkbox, Radio group, Switch, Select, Slider; Dialog, Alert dialog, Drawer, Popover, Hover card, Tooltip, Toast; Tabs, Accordion, Avatar, Progress), each linking to its page.
+- [ ] AC2: web `/components` lists every component ui-sdk offers (all of `@ui-sdk/react`'s components, about 55), grouped by category, each linking to its page.
 - [ ] AC3: web `/components/<slug>` shows the component's name, description, a live preview, and the source of both the demo and the component, each copyable; an unknown slug shows the not-found page (a soft 404: Cache Components streams a 200 with `noindex`).
 - [ ] AC4: every library component is built on `@ui-sdk/react` parts and styled with Tailwind theme tokens.
 - [ ] AC5: popups (dialog, popover, tooltip, menu), accordion panels, the tabs indicator, switch, checkbox and slider animate state changes with transitions of 300 ms or less; with `prefers-reduced-motion: reduce` animations and transitions are effectively off.
 - [ ] AC6: a header with navigation and a light/dark theme toggle is on every page; the theme follows the system until toggled.
 - [ ] AC8: switching the theme animates (a circular reveal from the toggle where View Transitions exist, a colour fade elsewhere, nothing with reduced motion).
+- [ ] AC9: a Customize control in the header changes every component's style preset (Classic, Compact, Soft, Sharp, Dense: sizes, padding, type, roundness) and radius (0, 0.3, 0.5, 0.75, 1 rem); the choice applies at once, survives a reload without a flash, and can be copied as CSS.
+- [ ] AC10: code on component pages is syntax-highlighted for light and dark, scrolls inside a ui-sdk ScrollArea, and copies with a ui-sdk button.
 - [ ] AC7: pages work at phone width (no horizontal page scroll) and with the keyboard; the browser console shows no errors.
 
 ## Data

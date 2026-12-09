@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Customizer } from "@/components/customizer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +63,7 @@ export function SiteHeader() {
           </a>
         </nav>
         <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
+        <Customizer />
         <ThemeToggle />
       </div>
     </header>

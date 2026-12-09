@@ -89,7 +89,18 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
+  /* Look: the Customize popover sets data-style and data-radius on <html>. Components size,
+     pad and round themselves from these, so one preset changes every proportion at once. */
+  --radius-base: 0.75rem;
+  --roundness: 1;
+  --radius: calc(var(--radius-base) * var(--roundness));
+  --control-h: 2.25rem;
+  --control-px: 1rem;
+  --control-text: 0.875rem;
+  --control-font: var(--font-sans);
+  --item-h: 2rem;
+  --surface-p: 1rem;
+  --check-size: 1.25rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -160,6 +171,56 @@
   --art-ink: #ededf2;
 }
 
+/* Style presets. Classic is the :root default above. */
+:root[data-style="compact"] {
+  --control-h: 2rem;
+  --control-px: 0.75rem;
+  --control-text: 0.8125rem;
+  --item-h: 1.75rem;
+  --surface-p: 0.75rem;
+  --check-size: 1.125rem;
+}
+
+:root[data-style="soft"] {
+  --roundness: 1.6;
+  --control-h: 2.5rem;
+  --control-px: 1.25rem;
+  --item-h: 2.25rem;
+  --surface-p: 1.25rem;
+  --check-size: 1.375rem;
+}
+
+:root[data-style="sharp"] {
+  --roundness: 0.35;
+  --control-text: 0.8125rem;
+  --control-font: var(--font-geist-mono);
+}
+
+:root[data-style="dense"] {
+  --control-h: 1.75rem;
+  --control-px: 0.625rem;
+  --control-text: 0.75rem;
+  --item-h: 1.5rem;
+  --surface-p: 0.625rem;
+  --check-size: 1rem;
+}
+
+:root[data-radius="0"] {
+  --radius-base: 0rem;
+}
+
+:root[data-radius="0.3"] {
+  --radius-base: 0.3rem;
+}
+
+:root[data-radius="0.5"] {
+  --radius-base: 0.5rem;
+}
+
+:root[data-radius="1"] {
+  --radius-base: 1rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -210,8 +271,8 @@
 /* Theme switch: the new theme is revealed by a clip-path circle animated from script
    (theme-toggle.tsx), so the default cross-fade is off. While it runs, colour transitions
    are paused so the revealed page is already in its final colours; icons keep moving. */
-::view-transition-old(root),
-::view-transition-new(root) {
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }

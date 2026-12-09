@@ -26,7 +26,7 @@ export function Toggle({ className, ...props }: KitProps<ComponentProps<typeof T
   return (
     <TogglePrimitive
       className={cn(
-        "inline-flex h-8 min-w-8 items-center justify-center gap-2 rounded-lg px-2 font-medium text-muted-foreground text-sm transition-[background-color,color,scale] duration-150 ease-snappy hover:bg-accent hover:text-foreground active:scale-95 data-disabled:opacity-50 data-pressed:bg-brand-soft data-pressed:text-brand-soft-foreground [&_svg]:size-4",
+        "inline-flex h-[calc(var(--control-h)_-_0.25rem)] min-w-[calc(var(--control-h)_-_0.25rem)] items-center justify-center gap-2 rounded-lg px-2 font-(family-name:--control-font) font-medium text-(length:--control-text) text-muted-foreground transition-[background-color,color,scale] duration-150 ease-snappy hover:bg-accent hover:text-foreground active:scale-95 data-disabled:opacity-50 data-pressed:bg-brand-soft data-pressed:text-brand-soft-foreground [&_svg]:size-4",
         className,
       )}
       {...props}

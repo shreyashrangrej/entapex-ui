@@ -17,7 +17,14 @@ Spec: ./spec.md
   - Floating pill header with active link, solid buttons lose the brand-coloured shadow, the hero panel loses its tinted frame, fonts swapped in `layout.tsx` (h1–h3 use `font-heading`), theme toggle runs a 600 ms ease-in-out clip-path circle on `::view-transition-new(root)` with colour transitions paused (`.theme-switching`).
 - [x] T7 (web-ui) Make the library comprehensive (user: "the overall library should feel … comprehensive"): add Input/Field, Textarea, Select, Radio group, Toggle group, Segmented control, Progress, Avatar, Alert dialog, Drawer, Toast and Hover card (22 total), grouped by category in the registry, sidebar and index. Covers AC2, AC4. Done when: `pnpm check` passes.
   - 12 kit files + demos; registry has `category` and `entry`, `byCategory` drives the sidebar, index and home list; `<Toaster />` in the root layout (client module, since its children is a render function).
-- [ ] T8 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC8. Done when: `pnpm e2e` passes.
+- [x] T8 (web-ui) Style and radius customizer (user: "option to change radius … and style (sizes and proportions), like shadcn create"): sizes, padding, type and roundness become CSS variables on `:root`, five style presets (Classic, Compact, Soft, Sharp, Dense, modelled on shadcn's Vega/Nova/Maia/Lyra/Mira descriptions) and five radii set by `data-style` / `data-radius` on `<html>`, a Customize popover in the header that persists the choice, morphs the page with a view transition and copies the CSS. Kit components read the variables. Covers AC9. Done when: `pnpm check` passes.
+  - Variables and presets in `globals.css`, `lib/look.ts`, `components/customizer.tsx` in the header. The saved look is applied by an inline `<head>` script (`next/script` beforeInteractive ran after first paint under the App Router, so it flashed). Theme-reveal view-transition CSS is now scoped to `.theme-switching` so look changes keep the default cross-fade.
+- [ ] T9 (web-ui) Code blocks (user: "use ui-sdk for code blocks, nicely styled"): server-side syntax highlighting with shiki (light and dark themes), inside a ui-sdk ScrollArea, with a ui-sdk Button + Tooltip copy action and line numbers. Covers AC3, AC10. Done when: `pnpm check` passes.
+- [ ] T10 (web-ui) Remaining ui-sdk components, batch A (forms): password-input, number-input, otp-input, file-input, token-input, rating, label, toggle, combobox, autocomplete, listbox. Covers AC2, AC4.
+- [ ] T11 (web-ui) Batch B (pickers): calendar, date-input, date-picker, time-input, color-picker, image-cropper. Covers AC2, AC4.
+- [ ] T12 (web-ui) Batch C (navigation and actions): navigation-menu, pagination, menubar, toolbar, command, trigger-menu, tree, collapsible. Covers AC2, AC4.
+- [ ] T13 (web-ui) Batch D (display and layout): separator, meter, scroll-area, resizable, carousel, timeline, waterfall, preferences. Covers AC2, AC4.
+- [ ] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC10. Done when: `pnpm e2e` passes.
 
 ## Verification
 | Criterion | How it is checked |
@@ -30,6 +37,8 @@ Spec: ./spec.md
 | AC6 | e2e/manual: toggle sets `.dark` on `<html>` |
 | AC7 | e2e at 375 px width: `scrollWidth <= innerWidth`; no `pageerror` |
 | AC8 | e2e: toggle flips `.dark`; manual: circular reveal in Chromium |
+| AC9 | e2e: choosing Compact + radius 0 sets `data-style`/`data-radius` and shrinks a button's height |
+| AC10 | e2e: code block has highlighted tokens and a copy button |
 
 ## Risks
 - ui-sdk is a beta (0.1.0-beta.24); APIs may change between betas, so the version is pinned.

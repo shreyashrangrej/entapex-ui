@@ -11,10 +11,10 @@ import type { KitProps } from "./types";
 
 /** Shared by Input, Textarea and the Select trigger, so every field lines up. */
 export const fieldControl =
-  "w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[border-color,box-shadow] duration-150 ease-snappy placeholder:text-faint hover:border-faint/60 focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-destructive/15";
+  "h-(--control-h) w-full min-w-0 rounded-lg border border-input bg-background px-[calc(var(--control-px)_*_0.75)] text-(length:--control-text) shadow-xs outline-none transition-[border-color,box-shadow] duration-150 ease-snappy placeholder:text-faint hover:border-faint/60 focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive data-invalid:ring-destructive/15";
 
 export function Input({ className, ...props }: KitProps<ComponentProps<typeof InputPrimitive>>) {
-  return <InputPrimitive className={cn(fieldControl, "h-9", className)} {...props} />;
+  return <InputPrimitive className={cn(fieldControl, className)} {...props} />;
 }
 
 /** Wires a label, a description and an error to the control inside it. */
