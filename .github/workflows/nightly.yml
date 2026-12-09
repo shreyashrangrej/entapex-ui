@@ -1,0 +1,94 @@
+name: Nightly
+
+# Chores that arrive as pull requests and issue comments: issue triage and a security audit every
+# night, dependency updates every Monday. Same setup as agent.yml.
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  triage-and-audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # .env files aren't committed: create them from .env.example, with fresh secrets.
+      - run: pnpm env:setup
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: |
+            https://github.com/ShreyashRangrej/entapex-stack.git
+            https://github.com/DietrichGebert/ponytail.git
+          plugins: |
+            entapex@entapex
+            entapex-web@entapex
+            entapex-git@entapex
+            entapex-test@entapex
+            entapex-release@entapex
+            entapex-autopilot@entapex
+            ponytail@ponytail
+          prompt: "/entapex-autopilot:triage, then /entapex-autopilot:audit"
+          claude_args: |
+            --max-turns 100
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Skill,Task,TodoWrite,WebFetch,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(cat:*)"
+
+  deps:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 4 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # .env files aren't committed: create them from .env.example, with fresh secrets.
+      - run: pnpm env:setup
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: |
+            https://github.com/ShreyashRangrej/entapex-stack.git
+            https://github.com/DietrichGebert/ponytail.git
+          plugins: |
+            entapex@entapex
+            entapex-web@entapex
+            entapex-git@entapex
+            entapex-test@entapex
+            entapex-release@entapex
+            entapex-autopilot@entapex
+            ponytail@ponytail
+          prompt: /entapex-autopilot:deps
+          claude_args: |
+            --max-turns 100
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Skill,Task,TodoWrite,WebFetch,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(cat:*)"

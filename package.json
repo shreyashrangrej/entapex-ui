@@ -1,0 +1,36 @@
+{
+  "name": "entapex-ui",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=12"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "preinstall": "node scripts/only-pnpm.mjs",
+    "env:setup": "node scripts/setup-env.mjs",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "e2e": "turbo run e2e",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "biome check . && turbo run typecheck test",
+    "e2e:ui": "pnpm -C apps/web e2e:ui",
+    "agents:install": "node scripts/install-plugins.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "playwright": "1.65.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "createdWith": "entapex-stack@0.3.0",
+  "stack": {
+    "name": "entapex-ui",
+    "platforms": ["web"],
+    "backend": "none",
+    "dbHost": null,
+    "auth": null,
+    "agents": ["claude-code"],
+    "hosting": "vercel",
+    "plugins": ["web", "git", "test", "release", "autopilot", "ponytail"],
+    "autonomy": "full"
+  }
+}

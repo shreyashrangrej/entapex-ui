@@ -1,0 +1,145 @@
+name: Agent
+
+# Autopilot (autonomy: full; change it in entapex.json).
+#   - Label an issue "agent": an agent carries it from spec to pull request, merge and release.
+#   - Mention @claude in an issue or pull request comment to ask for something.
+#   - When CI fails on an agent's branch (agent/*), an agent fixes it.
+# Needs the Claude GitHub App (https://github.com/apps/claude) and an ANTHROPIC_API_KEY or
+# CLAUDE_CODE_OAUTH_TOKEN secret. Run `pnpm dlx entapex-stack@latest connect github`.
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  issue:
+    if: github.event_name == 'issues' && github.event.label.name == 'agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:
+      group: agent-issue-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # .env files aren't committed: create them from .env.example, with fresh secrets.
+      - run: pnpm env:setup
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: |
+            https://github.com/ShreyashRangrej/entapex-stack.git
+            https://github.com/DietrichGebert/ponytail.git
+          plugins: |
+            entapex@entapex
+            entapex-web@entapex
+            entapex-git@entapex
+            entapex-test@entapex
+            entapex-release@entapex
+            entapex-autopilot@entapex
+            ponytail@ponytail
+          prompt: /entapex-autopilot:run ${{ github.event.issue.number }}
+          claude_args: |
+            --max-turns 300
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Skill,Task,TodoWrite,WebFetch,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(cat:*)"
+
+  mention:
+    if: (github.event_name == 'issue_comment' || github.event_name == 'pull_request_review_comment') && contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # .env files aren't committed: create them from .env.example, with fresh secrets.
+      - run: pnpm env:setup
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: |
+            https://github.com/ShreyashRangrej/entapex-stack.git
+            https://github.com/DietrichGebert/ponytail.git
+          plugins: |
+            entapex@entapex
+            entapex-web@entapex
+            entapex-git@entapex
+            entapex-test@entapex
+            entapex-release@entapex
+            entapex-autopilot@entapex
+            ponytail@ponytail
+          claude_args: |
+            --max-turns 100
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Skill,Task,TodoWrite,WebFetch,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(cat:*)"
+
+  ci-fix:
+    # Only branches in this repository: CI runs on fork pull requests too, and this job has secrets.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' && startsWith(github.event.workflow_run.head_branch, 'agent/') && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: agent-ci-fix-${{ github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # .env files aren't committed: create them from .env.example, with fresh secrets.
+      - run: pnpm env:setup
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: |
+            https://github.com/ShreyashRangrej/entapex-stack.git
+            https://github.com/DietrichGebert/ponytail.git
+          plugins: |
+            entapex@entapex
+            entapex-web@entapex
+            entapex-git@entapex
+            entapex-test@entapex
+            entapex-release@entapex
+            entapex-autopilot@entapex
+            ponytail@ponytail
+          prompt: "/entapex-git:ci-fix for the pull request from branch ${{ github.event.workflow_run.head_branch }}"
+          claude_args: |
+            --max-turns 100
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Skill,Task,TodoWrite,WebFetch,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(curl:*),Bash(ls:*),Bash(cat:*)"
