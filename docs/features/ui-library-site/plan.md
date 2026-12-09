@@ -35,13 +35,14 @@ Spec: ./spec.md
   - Overlay pending spinner on `Button` (0.0000 CLS), `CopyButton` rejection catch, start-aligned home hero + `min-h-52` preview panels, fixed `h-[28rem]` code block with external footnote, stable stage/demo heights (`ComponentCard`, `Preferences`, `Waterfall`, `Tree`, `FileInput`, `Tabs`, `Carousel`), `items` on `SelectDemo` (fixing SSR label mismatch), `tabular-nums` and fixed field widths; all measured under 0.01 CLS.
 - [x] T17 (web-ui, delegated to Gemini 4 Neon) Example screens: `/examples` with dashboard, authentication, settings and tasks, built from `components/kit`, in `app/examples/**` and `components/examples/**` only; the header gets an Examples link. Covers AC11.
   - `/examples` gallery + Dashboard, Authentication (sign in, sign up, 6-digit OTP), Settings, and Tasks screens in `app/examples/**` and `components/examples/**`; fixed mobile KPI stat-card stacking on `/examples/tasks` at 375 px; verified all 5 routes at 1440 px and 375 px (light & dark) with zero errors.
-- [ ] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC13. Done when: `pnpm e2e` passes. (Moved last so it covers T15–T17, which the user asked for during the build.)
+- [x] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC13. Done when: `pnpm e2e` passes. (Moved last so it covers T15–T17, which the user asked for during the build.)
+  - Updated `apps/web/e2e/site.spec.ts` for all 54 registry slugs (covering 55 `@ui-sdk/react` primitives), soft-404 content check, named tabpanel-scoped `pre` locators, and AC9–AC13 tests (customizer, shiki code + copy, `/examples` desktop & 375 px, 1920 px edge alignment, CLS < 0.01); `pnpm e2e` (11/11), `pnpm check`, and `pnpm build` (65/65 static pages) all pass.
 
 ## Verification
 | Criterion | How it is checked |
 | --- | --- |
 | AC1 | e2e: home has h1, link to components, showcase switch toggles |
-| AC2 | e2e: `/components` links every registry slug (22) |
+| AC2 | e2e: `/components` links every registry slug (54, covering all 55 ui-sdk primitives) |
 | AC3 | e2e: `/components/dialog` opens the dialog and shows source; `/components/nope` shows the not-found page |
 | AC4 | read `components/kit/*`: each imports `@ui-sdk/react/*` |
 | AC5 | read kit classes (durations ≤ 300 ms); `globals.css` reduced-motion rule |
