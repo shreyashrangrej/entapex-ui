@@ -5,7 +5,8 @@ Spec: ./spec.md
 ## Tasks
 - [x] T1 (web-ui) Set up ui-sdk and motion: add `@ui-sdk/react` + `@ui-sdk/core`, import `@ui-sdk/core/layer.css` first in `globals.css`, add easing tokens and a reduced-motion rule, wrap the layout in `next-themes`' ThemeProvider, note ui-sdk in AGENTS.md. Covers AC5, AC6. Done when: `pnpm check` passes.
   - Pinned ui-sdk beta.24, `layer.css` + `ease-snappy`/`ease-spring` tokens + reduced-motion rule in `globals.css`, ThemeProvider in `layout.tsx`, AGENTS.md rule.
-- [ ] T2 (web-ui) Build the 10 library components in `components/kit/` on ui-sdk parts, with Tailwind token styles and transitions. Covers AC4, AC5. Done when: `pnpm check` passes.
+- [x] T2 (web-ui) Build the 10 library components in `components/kit/` on ui-sdk parts, with Tailwind token styles and transitions. Covers AC4, AC5. Done when: `pnpm check` passes.
+  - `components/kit/`: button (cva variants + pending spinner), switch, checkbox, slider, tabs (gliding indicator, sliding panels), accordion, dialog, popover, tooltip, menu; `KitProps` narrows className/children.
 - [ ] T3 (web-ui) Write one demo per component in `components/demos/` and a registry in `lib/registry.ts`. Covers AC2, AC3. Done when: `pnpm check` passes.
 - [ ] T4 (web-ui) Site header (nav + theme toggle) and the home page (hero, showcase grid, features). Covers AC1, AC6, AC7. Done when: `pnpm check` passes.
 - [ ] T5 (web-ui) `/components` index and `/components/[slug]` docs pages (sidebar, preview, source, 404). Covers AC2, AC3, AC7. Done when: `pnpm check` and `pnpm build` pass.
