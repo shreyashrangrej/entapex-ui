@@ -27,7 +27,7 @@ export function PaginationDemo() {
             ))}
             <PaginationItem
               aria-hidden="true"
-              className="px-1 text-muted-foreground text-sm sm:hidden"
+              className="px-1 text-muted-foreground text-sm tabular-nums sm:hidden"
             >
               of {pageCount}
             </PaginationItem>

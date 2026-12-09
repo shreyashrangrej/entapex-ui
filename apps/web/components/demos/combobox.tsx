@@ -45,7 +45,7 @@ const timezones = [
 
 export function ComboboxDemo() {
   return (
-    <Field className="max-w-64">
+    <Field className="w-64 max-w-full">
       <FieldLabel>Timezone</FieldLabel>
       <Combobox defaultValue="Europe/Berlin">
         <ComboboxInput placeholder="Search cities…" />

@@ -28,10 +28,13 @@ export function CopyButton({
         })}
         onClick={() => {
           // shortcut: no message when the clipboard is blocked (insecure origin), the button just stays as is.
-          navigator.clipboard.writeText(text).then(() => {
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          });
+          navigator.clipboard
+            ?.writeText(text)
+            .then(() => {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            })
+            .catch(() => {});
         }}
       >
         {copied ? (

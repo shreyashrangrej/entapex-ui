@@ -14,13 +14,13 @@ export function RatingDemo() {
       <div className="flex items-center gap-2 text-sm">
         <span className="font-semibold tabular-nums">4.6</span>
         <Rating readOnly value={4.6} getValueLabel={(value) => `${value} out of 5 stars`} />
-        <span className="text-muted-foreground">1,284 reviews</span>
+        <span className="text-muted-foreground tabular-nums">1,284 reviews</span>
       </div>
       <Field>
         <FieldLabel>How was your stay?</FieldLabel>
         <div className="flex items-center gap-3">
           <Rating name="score" value={score} onValueChange={setScore} />
-          <span className="text-muted-foreground text-sm" aria-hidden="true">
+          <span className="min-w-20 text-muted-foreground text-sm" aria-hidden="true">
             {score ? words[score - 1] : "Not rated"}
           </span>
         </div>

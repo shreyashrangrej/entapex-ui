@@ -60,24 +60,25 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <item.Demo />
       </section>
 
-      <Tabs defaultValue="usage">
-        <TabsList aria-label="Source">
-          <TabsTab value="usage">Usage</TabsTab>
-          <TabsTab value="component">Component</TabsTab>
-        </TabsList>
-        <TabsPanel value="usage" className="min-w-0">
-          <CodeBlock fileName={`components/demos/${item.slug}.tsx`} code={demoCode} />
-        </TabsPanel>
-        <TabsPanel value="component" className="flex min-w-0 flex-col gap-2">
-          <CodeBlock fileName={`components/kit/${item.slug}.tsx`} code={kitCode} />
-          <p className="text-muted-foreground text-xs">
-            Imports <code className="font-mono">KitProps</code> from{" "}
-            <code className="font-mono">components/kit/types.ts</code> and{" "}
-            <code className="font-mono">cn</code> from the <code className="font-mono">cn</code>{" "}
-            package.
-          </p>
-        </TabsPanel>
-      </Tabs>
+      <div className="flex flex-col gap-2">
+        <Tabs defaultValue="usage">
+          <TabsList aria-label="Source">
+            <TabsTab value="usage">Usage</TabsTab>
+            <TabsTab value="component">Component</TabsTab>
+          </TabsList>
+          <TabsPanel value="usage" className="min-w-0">
+            <CodeBlock fileName={`components/demos/${item.slug}.tsx`} code={demoCode} />
+          </TabsPanel>
+          <TabsPanel value="component" className="min-w-0">
+            <CodeBlock fileName={`components/kit/${item.slug}.tsx`} code={kitCode} />
+          </TabsPanel>
+        </Tabs>
+        <p className="text-muted-foreground text-xs">
+          Component source imports <code className="font-mono">KitProps</code> from{" "}
+          <code className="font-mono">components/kit/types.ts</code> and{" "}
+          <code className="font-mono">cn</code> from <code className="font-mono">@/lib/utils</code>.
+        </p>
+      </div>
 
       <nav
         aria-label="More components"

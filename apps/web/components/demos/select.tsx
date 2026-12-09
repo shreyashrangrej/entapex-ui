@@ -11,9 +11,9 @@ const regions = [
 
 export function SelectDemo() {
   return (
-    <Field className="max-w-64">
+    <Field className="w-64 max-w-full">
       <FieldLabel>Region</FieldLabel>
-      <Select placeholder="Choose a region" defaultValue="fra">
+      <Select items={regions} placeholder="Choose a region" defaultValue="fra">
         <SelectTrigger />
         <SelectContent>
           {regions.map((region) => (

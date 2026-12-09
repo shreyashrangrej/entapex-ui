@@ -23,7 +23,7 @@ const titles = [
 
 export function AutocompleteDemo() {
   return (
-    <Field className="max-w-72">
+    <Field className="w-72 max-w-full">
       <FieldLabel>Job title</FieldLabel>
       <Autocomplete>
         <AutocompleteInput placeholder="e.g. Product Designer" />

@@ -13,7 +13,7 @@ export function CollapsibleDemo() {
       <CollapsibleTrigger>
         <span className="flex min-w-0 flex-col gap-0.5">
           <span>Pull request #482</span>
-          <span className="font-normal text-muted-foreground text-xs">
+          <span className="font-normal text-muted-foreground text-xs tabular-nums">
             4 files changed, +142 −42
           </span>
         </span>

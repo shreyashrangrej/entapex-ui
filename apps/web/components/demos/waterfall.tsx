@@ -33,28 +33,29 @@ const rows = requests.flatMap((request) => [request, ...(request.children ?? [])
 
 export function WaterfallDemo() {
   return (
-    <Waterfall
-      aria-label="Network requests"
-      items={requests}
-      defaultExpanded={["script"]}
-      format={{ style: "unit", unit: "millisecond", unitDisplay: "narrow" }}
-      className="max-w-md"
-    >
-      <WaterfallHeaderRow>
-        <WaterfallColumnHeader>Request</WaterfallColumnHeader>
-        <WaterfallColumnHeader aria-label="Timeline">
-          <WaterfallAxis maxTicks={4} />
-        </WaterfallColumnHeader>
-      </WaterfallHeaderRow>
-      {rows.map((request) => (
-        <WaterfallRow key={request.value} value={request.value}>
-          <WaterfallRowHeader>
-            {request.children && <WaterfallIndicator />}
-            {request.label}
-          </WaterfallRowHeader>
-          <WaterfallBar />
-        </WaterfallRow>
-      ))}
-    </Waterfall>
+    <div className="min-h-72 w-full max-w-md">
+      <Waterfall
+        aria-label="Network requests"
+        items={requests}
+        defaultExpanded={["script"]}
+        format={{ style: "unit", unit: "millisecond", unitDisplay: "narrow" }}
+      >
+        <WaterfallHeaderRow>
+          <WaterfallColumnHeader>Request</WaterfallColumnHeader>
+          <WaterfallColumnHeader aria-label="Timeline">
+            <WaterfallAxis maxTicks={4} />
+          </WaterfallColumnHeader>
+        </WaterfallHeaderRow>
+        {rows.map((request) => (
+          <WaterfallRow key={request.value} value={request.value}>
+            <WaterfallRowHeader>
+              {request.children && <WaterfallIndicator />}
+              {request.label}
+            </WaterfallRowHeader>
+            <WaterfallBar />
+          </WaterfallRow>
+        ))}
+      </Waterfall>
+    </div>
   );
 }

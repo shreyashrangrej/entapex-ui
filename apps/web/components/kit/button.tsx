@@ -35,9 +35,11 @@ export function Button({ className, variant, size, children, ...props }: ButtonP
     <ButtonPrimitive className={cn(buttonStyles({ variant, size }), className)} {...props}>
       <span
         aria-hidden="true"
-        className="hidden size-4 animate-spin rounded-full border-2 border-current border-r-transparent group-data-pending/button:block"
+        className="pointer-events-none absolute inset-0 m-auto hidden size-4 animate-spin rounded-full border-2 border-current border-r-transparent group-data-pending/button:block"
       />
-      {children}
+      <span className="contents group-data-pending/button:text-transparent group-data-pending/button:[&_svg]:opacity-0">
+        {children}
+      </span>
     </ButtonPrimitive>
   );
 }

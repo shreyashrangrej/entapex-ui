@@ -96,7 +96,10 @@ export function ColorPickerInput({
   ...props
 }: KitProps<ComponentProps<typeof ColorPickerInputPrimitive>>) {
   return (
-    <ColorPickerInputPrimitive className={cn(fieldControl, "font-mono", className)} {...props} />
+    <ColorPickerInputPrimitive
+      className={cn(fieldControl, "font-mono tabular-nums", className)}
+      {...props}
+    />
   );
 }
 

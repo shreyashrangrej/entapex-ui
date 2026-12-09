@@ -18,7 +18,7 @@ export function ComponentCard({
         className,
       )}
     >
-      <div className="flex min-h-48 flex-1 items-center justify-center bg-[radial-gradient(var(--art-line)_1px,transparent_1px)] bg-size-[16px_16px] p-6">
+      <div className="flex min-h-60 flex-1 items-center justify-center bg-[radial-gradient(var(--art-line)_1px,transparent_1px)] bg-size-[16px_16px] p-6">
         <item.Demo />
       </div>
       <Link

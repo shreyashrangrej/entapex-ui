@@ -33,7 +33,7 @@ export function FileInputDemo() {
           `Skipped ${rejected.map(({ file }) => file.name).join(", ")}: PDF, PNG or JPG up to 10 MB only.`,
         )
       }
-      className="max-w-96"
+      className="min-h-64 max-w-96"
     >
       <FileInputDropzone>
         <UploadIcon aria-hidden="true" />

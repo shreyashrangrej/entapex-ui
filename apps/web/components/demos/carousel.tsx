@@ -85,7 +85,7 @@ export function CarouselDemo() {
                 >
                   {slide.art}
                 </svg>
-                <figcaption className="flex flex-col gap-1 p-(--surface-p)">
+                <figcaption className="flex min-h-24 flex-col gap-1 p-(--surface-p)">
                   <span className="font-medium text-sm">{slide.title}</span>
                   <span className="text-muted-foreground text-sm">{slide.text}</span>
                 </figcaption>

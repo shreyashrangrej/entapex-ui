@@ -1,5 +1,6 @@
 import { type TreeItemData, treeFromPaths } from "@ui-sdk/core/tree";
 import { FileCodeIcon, FileIcon, FolderIcon } from "lucide-react";
+import { ScrollArea } from "@/components/kit/scroll-area";
 import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "@/components/kit/tree";
 
 const paths = [
@@ -41,14 +42,16 @@ function Items({ items }: { items: TreeItemData[] }) {
 
 export function TreeDemo() {
   return (
-    <Tree
-      aria-label="Project files"
-      paths={paths}
-      defaultExpanded={["app", "app/dashboard"]}
-      defaultValue="app/dashboard/page.tsx"
-      className="w-full max-w-64 rounded-xl border bg-card p-1 shadow-xs"
-    >
-      <Items items={treeFromPaths(paths)} />
-    </Tree>
+    <ScrollArea className="h-80 w-full max-w-64 rounded-xl border bg-card shadow-xs">
+      <Tree
+        aria-label="Project files"
+        paths={paths}
+        defaultExpanded={["app", "app/dashboard"]}
+        defaultValue="app/dashboard/page.tsx"
+        className="w-full p-1"
+      >
+        <Items items={treeFromPaths(paths)} />
+      </Tree>
+    </ScrollArea>
   );
 }

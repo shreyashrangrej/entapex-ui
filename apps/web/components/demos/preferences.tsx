@@ -22,7 +22,7 @@ export function PreferencesDemo() {
   const { value } = usePreference(density);
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
+    <div className="flex min-h-72 w-full max-w-sm flex-col gap-3">
       <SegmentedControl
         aria-label="Density"
         value={value}
@@ -37,7 +37,7 @@ export function PreferencesDemo() {
           {inbox.map((mail) => (
             <li
               key={mail.subject}
-              className="flex flex-col gap-0.5 px-4 py-3 transition-[padding] duration-200 ease-snappy in-data-[density=compact]:flex-row in-data-[density=compact]:gap-3 in-data-[density=compact]:py-1.5"
+              className="flex flex-col gap-0.5 px-4 py-3 in-data-[density=compact]:flex-row in-data-[density=compact]:gap-3 in-data-[density=compact]:py-1.5"
             >
               <span className="shrink-0 font-medium">{mail.from}</span>
               <span className="truncate text-muted-foreground">{mail.subject}</span>
@@ -45,7 +45,7 @@ export function PreferencesDemo() {
           ))}
         </ul>
       </Preferences>
-      <p className="text-muted-foreground text-xs">Reload the page: your choice stays.</p>
+      <p className="mt-auto text-muted-foreground text-xs">Reload the page: your choice stays.</p>
     </div>
   );
 }

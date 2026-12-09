@@ -32,7 +32,7 @@ export function TabsDemo() {
         <TabsPanel
           key={panel.value}
           value={panel.value}
-          className="rounded-xl border bg-card p-4 text-sm"
+          className="min-h-20 rounded-xl border bg-card p-4 text-sm"
         >
           {panel.text}
         </TabsPanel>

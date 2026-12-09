@@ -27,7 +27,7 @@ const reveal =
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
-      <section className="site-width grid gap-12 pt-14 pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16 lg:pt-24">
+      <section className="site-width grid gap-12 pt-14 pb-20 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-16 lg:pt-24">
         <div className="flex min-w-0 flex-col items-start gap-6">
           <p className={`${reveal} font-mono text-muted-foreground text-xs`}>
             EntApex UI 0.1 · built on @ui-sdk/react
@@ -56,7 +56,7 @@ export default function Home() {
           </div>
         </div>
 
-        <figure className={`${reveal} flex min-w-0 flex-col gap-3 delay-300`}>
+        <figure className={`${reveal} flex min-w-0 flex-col gap-3 delay-300 lg:pt-2`}>
           <SettingsPreview />
           <figcaption className="px-2 text-muted-foreground text-xs">
             Live. Every control in this panel is an EntApex UI component.

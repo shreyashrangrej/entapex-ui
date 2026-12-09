@@ -88,7 +88,7 @@ export function SettingsPreview() {
           <TabsTab value="members">Members</TabsTab>
         </TabsList>
 
-        <TabsPanel value="general" className="flex min-h-44 flex-col gap-5 pt-1">
+        <TabsPanel value="general" className="flex min-h-52 flex-col gap-5 pt-1">
           {TOGGLES.map((row) => (
             <label key={row.label} className="flex items-center justify-between gap-6">
               <span className="flex flex-col gap-0.5">
@@ -106,7 +106,7 @@ export function SettingsPreview() {
           </Slider>
         </TabsPanel>
 
-        <TabsPanel value="alerts" className="flex min-h-44 flex-col gap-3 pt-1">
+        <TabsPanel value="alerts" className="flex min-h-52 flex-col gap-3 pt-1">
           <p className="text-muted-foreground text-xs">Email me when…</p>
           {ALERTS.map((alert) => (
             <label key={alert.label} className="flex items-center gap-3 text-sm">
@@ -116,7 +116,7 @@ export function SettingsPreview() {
           ))}
         </TabsPanel>
 
-        <TabsPanel value="members" className="flex min-h-44 flex-col gap-3 pt-1">
+        <TabsPanel value="members" className="flex min-h-52 flex-col gap-3 pt-1">
           <ul className="flex flex-col gap-3">
             {MEMBERS.map((member) => (
               <li key={member.name} className="flex items-center gap-3">

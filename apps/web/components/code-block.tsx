@@ -24,7 +24,7 @@ export async function CodeBlock({
         </span>
         <CopyButton text={code} label={`Copy ${fileName}`} />
       </figcaption>
-      <ScrollArea label={fileName} className="code-block max-h-[32rem]">
+      <ScrollArea label={fileName} className="code-block h-[28rem]">
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: shiki output of our own source files */}
         <div dangerouslySetInnerHTML={{ __html: html }} />
       </ScrollArea>
