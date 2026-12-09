@@ -7,6 +7,9 @@ entapex-ui is a Turborepo created with entapex-stack. The stack choices are reco
 
 - **pnpm only.** Never run npm, yarn or bun. Add dependencies with `pnpm add --filter <package> <dep>`.
 - **shadcn/ui for web UI.** Add components with `pnpm dlx shadcn@latest add <name>` inside `apps/web`. Don't hand-write primitives that shadcn provides.
+- **ui-sdk for the component library.** The library in `apps/web/components/kit` is built on
+  `@ui-sdk/react` parts (pinned beta). Before using ui-sdk, read
+  `apps/web/node_modules/@ui-sdk/react/docs/llms.txt` and the page of each component you use.
 - Lint and format with Biome (`pnpm format`). Don't add ESLint or Prettier.
 - Put code that more than one app needs in `packages/*` instead of copying it.
 
