@@ -10,7 +10,8 @@ export const buttonStyles = cva(
   {
     variants: {
       variant: {
-        solid: "bg-brand text-brand-foreground shadow-brand/30 shadow-md hover:bg-brand/90",
+        solid:
+          "bg-brand text-brand-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.12)] hover:bg-brand/90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
         outline: "border bg-background shadow-xs hover:bg-accent",
         ghost: "hover:bg-accent",

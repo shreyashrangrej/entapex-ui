@@ -170,6 +170,11 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
 }
 
 /* Keyboard focus on links and buttons: a brand outline instead of the ring. Unlayered, so it
@@ -191,4 +196,18 @@
     transition-duration: 0.01ms !important;
     /* biome-ignore-end lint/complexity/noImportantStyles: must beat every utility class */
   }
+}
+
+/* Theme switch: the new theme is revealed by a clip-path circle animated from script
+   (theme-toggle.tsx), so the default cross-fade is off. While it runs, colour transitions
+   are paused so the revealed page is already in its final colours; icons keep moving. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching *:not(svg, svg *) {
+  /* biome-ignore lint/complexity/noImportantStyles: must beat every utility class */
+  transition: none !important;
 }

@@ -44,7 +44,7 @@ const iconButton = buttonStyles({
 /** A realistic settings panel where every control is a library component. */
 export function SettingsPreview() {
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-black/5 shadow-xl">
+    <div className="overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_24px_48px_-24px_rgb(0_0_0/0.18)]">
       <div className="flex items-center gap-3 border-b px-4 py-3 sm:px-5">
         <span className="grid size-8 place-items-center rounded-lg bg-muted font-mono text-xs">
           AC

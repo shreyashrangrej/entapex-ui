@@ -12,15 +12,18 @@ quickly (150–300 ms, eased), without motion for people who ask for less.
 
 ## Acceptance criteria
 - [ ] AC1: web `/` shows a hero (h1) with a link to the components, a live settings panel where library components work together, and a list linking every component.
-- [ ] AC2: web `/components` lists every component in the library (10: Button, Switch, Checkbox, Slider, Tabs, Accordion, Dialog, Popover, Tooltip, Menu), each linking to its page.
-- [ ] AC3: web `/components/<slug>` shows the component's name, description, a live preview, and the source of both the demo and the component, each copyable; an unknown slug returns 404.
+- [ ] AC2: web `/components` lists every component in the library, grouped by category (22: Button, Toggle group, Segmented control, Menu; Input, Textarea, Checkbox, Radio group, Switch, Select, Slider; Dialog, Alert dialog, Drawer, Popover, Hover card, Tooltip, Toast; Tabs, Accordion, Avatar, Progress), each linking to its page.
+- [ ] AC3: web `/components/<slug>` shows the component's name, description, a live preview, and the source of both the demo and the component, each copyable; an unknown slug shows the not-found page (a soft 404: Cache Components streams a 200 with `noindex`).
 - [ ] AC4: every library component is built on `@ui-sdk/react` parts and styled with Tailwind theme tokens.
 - [ ] AC5: popups (dialog, popover, tooltip, menu), accordion panels, the tabs indicator, switch, checkbox and slider animate state changes with transitions of 300 ms or less; with `prefers-reduced-motion: reduce` animations and transitions are effectively off.
 - [ ] AC6: a header with navigation and a light/dark theme toggle is on every page; the theme follows the system until toggled.
+- [ ] AC8: switching the theme animates (a circular reveal from the toggle where View Transitions exist, a colour fade elsewhere, nothing with reduced motion).
 - [ ] AC7: pages work at phone width (no horizontal page scroll) and with the keyboard; the browser console shows no errors.
 
 ## Data
 None. Everything is static.
+
+Headings use Bricolage Grotesque, text Instrument Sans, code Geist Mono. No coloured glows or gradients.
 
 ## Screens
 - web `/`: hero, live settings panel built from the library, numbered component index, motion-timing table.

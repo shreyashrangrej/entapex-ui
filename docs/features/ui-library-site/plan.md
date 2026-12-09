@@ -13,18 +13,22 @@ Spec: ./spec.md
   - Changed mid-build at the user's request ("modern, not AI slop"; name "EntApex UI"): dropped the gradient/glow hero, pill badge and icon-feature trio for a live settings panel built from the kit, a numbered component index and a motion-timing table. Added header, footer, theme toggle, copy button.
 - [x] T5 (web-ui) `/components` index and `/components/[slug]` docs pages (sidebar, preview, source, 404). Covers AC2, AC3, AC7. Done when: `pnpm check` and `pnpm build` pass.
   - `/components` (2-column live card grid, sidebar nav) and `/components/[slug]` (preview, Usage/Component source tabs with copy, prev/next). `cacheComponents` is on, so no `dynamicParams`: unknown slugs hit `notFound()`, the source read is `"use cache"`, and `loading.tsx` gives params a Suspense boundary.
-- [ ] T6 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC3, AC7. Done when: `pnpm e2e` passes.
+- [x] T6 (web-ui) Redesign after user feedback ("don't like the navbar or the glow; more beautiful and modern, modern fonts; theme switch should transition"): floating pill navbar with active state, no coloured shadows or tinted frames, Bricolage Grotesque headings + Instrument Sans text, circular view-transition reveal on theme switch (fade fallback, none with reduced motion). Covers AC6, AC8. Done when: `pnpm check` passes.
+  - Floating pill header with active link, solid buttons lose the brand-coloured shadow, the hero panel loses its tinted frame, fonts swapped in `layout.tsx` (h1–h3 use `font-heading`), theme toggle runs a 600 ms ease-in-out clip-path circle on `::view-transition-new(root)` with colour transitions paused (`.theme-switching`).
+- [ ] T7 (web-ui) Make the library comprehensive (user: "the overall library should feel … comprehensive"): add Input/Field, Textarea, Select, Radio group, Toggle group, Segmented control, Progress, Avatar, Alert dialog, Drawer, Toast and Hover card (22 total), grouped by category in the registry, sidebar and index. Covers AC2, AC4. Done when: `pnpm check` passes.
+- [ ] T8 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC8. Done when: `pnpm e2e` passes.
 
 ## Verification
 | Criterion | How it is checked |
 | --- | --- |
 | AC1 | e2e: home has h1, link to components, showcase switch toggles |
-| AC2 | e2e: `/components` has 10 component links |
-| AC3 | e2e: `/components/dialog` opens the dialog and shows source; `/components/nope` is 404 |
+| AC2 | e2e: `/components` links every registry slug (22) |
+| AC3 | e2e: `/components/dialog` opens the dialog and shows source; `/components/nope` shows the not-found page |
 | AC4 | read `components/kit/*`: each imports `@ui-sdk/react/*` |
 | AC5 | read kit classes (durations ≤ 300 ms); `globals.css` reduced-motion rule |
 | AC6 | e2e/manual: toggle sets `.dark` on `<html>` |
 | AC7 | e2e at 375 px width: `scrollWidth <= innerWidth`; no `pageerror` |
+| AC8 | e2e: toggle flips `.dark`; manual: circular reveal in Chromium |
 
 ## Risks
 - ui-sdk is a beta (0.1.0-beta.24); APIs may change between betas, so the version is pinned.

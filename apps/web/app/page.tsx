@@ -54,9 +54,7 @@ export default function Home() {
         </div>
 
         <figure className={`${reveal} flex min-w-0 flex-col gap-3 delay-300`}>
-          <div className="rounded-3xl border border-panel-border bg-panel p-2 sm:p-3">
-            <SettingsPreview />
-          </div>
+          <SettingsPreview />
           <figcaption className="px-2 text-muted-foreground text-xs">
             Live. Every control in this panel is an EntApex UI component.
           </figcaption>
