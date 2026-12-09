@@ -11,9 +11,9 @@ quickly (150–300 ms, eased), without motion for people who ask for less.
 - As a developer, I can switch between light and dark themes.
 
 ## Acceptance criteria
-- [ ] AC1: web `/` shows a hero (h1), links to the components, and a grid of live, interactive component previews.
+- [ ] AC1: web `/` shows a hero (h1) with a link to the components, a live settings panel where library components work together, and a list linking every component.
 - [ ] AC2: web `/components` lists every component in the library (10: Button, Switch, Checkbox, Slider, Tabs, Accordion, Dialog, Popover, Tooltip, Menu), each linking to its page.
-- [ ] AC3: web `/components/<slug>` shows the component's name, description, a live preview and the preview's source code; an unknown slug returns 404.
+- [ ] AC3: web `/components/<slug>` shows the component's name, description, a live preview, and the source of both the demo and the component, each copyable; an unknown slug returns 404.
 - [ ] AC4: every library component is built on `@ui-sdk/react` parts and styled with Tailwind theme tokens.
 - [ ] AC5: popups (dialog, popover, tooltip, menu), accordion panels, the tabs indicator, switch, checkbox and slider animate state changes with transitions of 300 ms or less; with `prefers-reduced-motion: reduce` animations and transitions are effectively off.
 - [ ] AC6: a header with navigation and a light/dark theme toggle is on every page; the theme follows the system until toggled.
@@ -23,7 +23,7 @@ quickly (150–300 ms, eased), without motion for people who ask for less.
 None. Everything is static.
 
 ## Screens
-- web `/`: hero, live component showcase grid, three feature points.
+- web `/`: hero, live settings panel built from the library, numbered component index, motion-timing table.
 - web `/components`: grid of all components.
 - web `/components/<slug>`: component docs page with a sidebar of all components.
 
