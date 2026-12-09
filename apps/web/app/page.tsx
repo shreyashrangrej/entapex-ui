@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CopyButton } from "@/components/copy-button";
 import { SettingsPreview } from "@/components/home/settings-preview";
 import { buttonStyles } from "@/components/kit/button";
-import { library } from "@/lib/registry";
+import { byCategory, library } from "@/lib/registry";
 
 const INSTALL = "pnpm add @ui-sdk/react @ui-sdk/core";
 
@@ -15,6 +15,9 @@ const MOTION = [
   { part: "Dialog", time: "250 ms in, 150 ms out", curve: "snappy" },
   { part: "Popover, menu", time: "150–200 ms", curve: "snappy" },
   { part: "Tooltip", time: "150 ms, instant in a group", curve: "snappy" },
+  { part: "Toast stack", time: "300 ms", curve: "snappy" },
+  { part: "Drawer", time: "follows your finger", curve: "physics" },
+  { part: "Theme switch", time: "600 ms reveal", curve: "ease-in-out" },
   { part: "Reduced motion", time: "0.01 ms", curve: "none" },
 ];
 
@@ -36,7 +39,7 @@ export default function Home() {
           </h1>
           <p className={`${reveal} max-w-lg text-pretty text-lg text-muted-foreground delay-150`}>
             EntApex UI styles the headless parts of ui-sdk with Tailwind. Every open, close and
-            toggle is a CSS transition of 150 to 250 ms, and nothing moves when your system asks for
+            toggle is a CSS transition of 150 to 300 ms, and nothing moves when your system asks for
             less.
           </p>
           <div className={`${reveal} flex w-full flex-wrap items-center gap-3 delay-200`}>
@@ -72,35 +75,28 @@ export default function Home() {
               one to try it and read its source.
             </p>
           </div>
-          <ol className="divide-y border-y">
-            {library.map((item, index) => (
-              <li key={item.slug}>
-                <Link
-                  href={`/components/${item.slug}`}
-                  className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-4 transition-colors hover:bg-accent/60 sm:px-2"
-                >
-                  <span className="font-mono text-muted-foreground text-xs tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="font-medium">{item.name}</span>
-                    <span className="truncate text-muted-foreground text-sm">
-                      {item.description}
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-3">
-                    <code className="font-mono text-muted-foreground text-xs max-md:hidden">
-                      @ui-sdk/react/{item.slug}
-                    </code>
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {byCategory.map(({ category, items }) => (
+              <div key={category} className="flex flex-col gap-1">
+                <h3 className="mb-2 border-b pb-2 font-medium font-sans text-muted-foreground text-xs">
+                  {category} · {items.length}
+                </h3>
+                {items.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/components/${item.slug}`}
+                    className="group -mx-2 flex items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent"
+                  >
+                    {item.name}
                     <ArrowRightIcon
                       aria-hidden="true"
-                      className="size-4 text-muted-foreground transition-[translate,color] duration-200 ease-snappy group-hover:translate-x-1 group-hover:text-foreground"
+                      className="size-3.5 text-muted-foreground opacity-0 transition-[opacity,translate] duration-200 ease-snappy group-hover:translate-x-0.5 group-hover:opacity-100"
                     />
-                  </span>
-                </Link>
-              </li>
+                  </Link>
+                ))}
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 

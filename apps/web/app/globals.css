@@ -185,6 +185,15 @@
   --tw-ring-shadow: 0 0 #0000;
 }
 
+@keyframes progress-sweep {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 300%;
+  }
+}
+
 /* Less motion when asked: near-zero durations keep exit callbacks firing. */
 @media (prefers-reduced-motion: reduce) {
   *,

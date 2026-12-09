@@ -37,7 +37,7 @@
       "a11y": {
         "noLabelWithoutControl": {
           "level": "error",
-          "options": { "inputComponents": ["Switch", "Checkbox"] }
+          "options": { "inputComponents": ["Switch", "Checkbox", "Radio"] }
         }
       }
     },

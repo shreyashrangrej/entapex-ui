@@ -49,7 +49,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <h1 className="font-semibold text-4xl tracking-tight">{item.name}</h1>
         <p className="max-w-xl text-muted-foreground">{item.description}</p>
         <code className="w-fit rounded-md bg-muted px-2 py-1 font-mono text-xs">
-          @ui-sdk/react/{item.slug}
+          @ui-sdk/react/{item.entry}
         </code>
       </header>
 
