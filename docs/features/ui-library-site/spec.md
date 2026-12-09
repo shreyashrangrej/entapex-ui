@@ -1,6 +1,6 @@
 # UI library website
 
-A website for "Apex UI", a styled component library built on the headless primitives of
+A website for "EntApex UI", a styled component library built on the headless primitives of
 [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react`). Developers browse the components, try each one
 live, and copy its code. The look is modern and polished, and every interaction moves smoothly and
 quickly (150–300 ms, eased), without motion for people who ask for less.
@@ -37,5 +37,5 @@ None.
 
 ## Assumptions
 - "ui-sdk" is `@ui-sdk/react` + `@ui-sdk/core` 0.1.0-beta.24 (vercel-labs/ui), the only package by that name.
-- The library is called "Apex UI" and lives in `apps/web/components/kit/`. The site's own chrome keeps using shadcn/ui; the library components use ui-sdk, as the user asked.
+- The library is called "EntApex UI" and lives in `apps/web/components/kit/`. The site's own chrome keeps using shadcn/ui; the library components use ui-sdk, as the user asked.
 - Motion is CSS-only (transitions + `data-starting-style` / `data-ending-style`); no animation library.

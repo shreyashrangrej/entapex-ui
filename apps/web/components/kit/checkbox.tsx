@@ -11,7 +11,7 @@ export function Checkbox({
   return (
     <CheckboxPrimitive
       className={cn(
-        "group inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-faint bg-background shadow-xs transition-[background-color,border-color,scale] duration-150 ease-snappy active:scale-90 data-checked:border-brand data-indeterminate:border-brand data-checked:bg-brand data-indeterminate:bg-brand data-disabled:opacity-50",
+        "group inline-flex size-5 shrink-0 items-center justify-center rounded-[0.3rem] border border-faint bg-background shadow-xs transition-[background-color,border-color,scale] duration-150 ease-snappy active:scale-90 data-checked:border-brand data-indeterminate:border-brand data-checked:bg-brand data-indeterminate:bg-brand data-disabled:opacity-50",
         className,
       )}
       {...props}

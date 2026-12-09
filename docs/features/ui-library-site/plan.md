@@ -9,7 +9,8 @@ Spec: ./spec.md
   - `components/kit/`: button (cva variants + pending spinner), switch, checkbox, slider, tabs (gliding indicator, sliding panels), accordion, dialog, popover, tooltip, menu; `KitProps` narrows className/children.
 - [x] T3 (web-ui) Write one demo per component in `components/demos/` and a registry in `lib/registry.ts`. Covers AC2, AC3. Done when: `pnpm check` passes.
   - 10 demos in `components/demos/`, `lib/registry.ts`; Biome told that kit `Switch`/`Checkbox` are label controls.
-- [ ] T4 (web-ui) Site header (nav + theme toggle) and the home page (hero, showcase grid, features). Covers AC1, AC6, AC7. Done when: `pnpm check` passes.
+- [x] T4 (web-ui) Site header (nav + theme toggle) and the home page (hero, live product panel, component index, motion table). Covers AC1, AC6, AC7. Done when: `pnpm check` passes.
+  - Changed mid-build at the user's request ("modern, not AI slop"; name "EntApex UI"): dropped the gradient/glow hero, pill badge and icon-feature trio for a live settings panel built from the kit, a numbered component index and a motion-timing table. Added header, footer, theme toggle, copy button.
 - [ ] T5 (web-ui) `/components` index and `/components/[slug]` docs pages (sidebar, preview, source, 404). Covers AC2, AC3, AC7. Done when: `pnpm check` and `pnpm build` pass.
 - [ ] T6 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC3, AC7. Done when: `pnpm e2e` passes.
 
