@@ -19,11 +19,12 @@ Spec: ./spec.md
   - 12 kit files + demos; registry has `category` and `entry`, `byCategory` drives the sidebar, index and home list; `<Toaster />` in the root layout (client module, since its children is a render function).
 - [x] T8 (web-ui) Style and radius customizer (user: "option to change radius … and style (sizes and proportions), like shadcn create"): sizes, padding, type and roundness become CSS variables on `:root`, five style presets (Classic, Compact, Soft, Sharp, Dense, modelled on shadcn's Vega/Nova/Maia/Lyra/Mira descriptions) and five radii set by `data-style` / `data-radius` on `<html>`, a Customize popover in the header that persists the choice, morphs the page with a view transition and copies the CSS. Kit components read the variables. Covers AC9. Done when: `pnpm check` passes.
   - Variables and presets in `globals.css`, `lib/look.ts`, `components/customizer.tsx` in the header. The saved look is applied by an inline `<head>` script (`next/script` beforeInteractive ran after first paint under the App Router, so it flashed). Theme-reveal view-transition CSS is now scoped to `.theme-switching` so look changes keep the default cross-fade.
-- [ ] T9 (web-ui) Code blocks (user: "use ui-sdk for code blocks, nicely styled"): server-side syntax highlighting with shiki (light and dark themes), inside a ui-sdk ScrollArea, with a ui-sdk Button + Tooltip copy action and line numbers. Covers AC3, AC10. Done when: `pnpm check` passes.
+- [x] T9 (web-ui) Code blocks (user: "use ui-sdk for code blocks, nicely styled"): server-side syntax highlighting with shiki (light and dark themes), inside a ui-sdk ScrollArea, with a ui-sdk Button + Tooltip copy action and line numbers. Covers AC3, AC10. Done when: `pnpm check` passes.
+  - `lib/highlight.ts` (shiki 4, vitesse light/dark, `"use cache"`), `components/kit/scroll-area.tsx` (moved here from batch D), `CopyButton` is a ui-sdk TooltipTrigger, CSS-counter line numbers. Registry gained Layout and Utilities categories and one file per batch (`lib/registry-batches/`) so batches T10–T13 can run in parallel without editing the same file.
 - [ ] T10 (web-ui) Remaining ui-sdk components, batch A (forms): password-input, number-input, otp-input, file-input, token-input, rating, label, toggle, combobox, autocomplete, listbox. Covers AC2, AC4.
-- [ ] T11 (web-ui) Batch B (pickers): calendar, date-input, date-picker, time-input, color-picker, image-cropper. Covers AC2, AC4.
-- [ ] T12 (web-ui) Batch C (navigation and actions): navigation-menu, pagination, menubar, toolbar, command, trigger-menu, tree, collapsible. Covers AC2, AC4.
-- [ ] T13 (web-ui) Batch D (display and layout): separator, meter, scroll-area, resizable, carousel, timeline, waterfall, preferences. Covers AC2, AC4.
+- [ ] T11 (web-ui) Batch B (pickers): combobox, autocomplete, calendar, date-input, date-picker, time-input, color-picker. Covers AC2, AC4.
+- [ ] T12 (web-ui) Batch C (navigation and actions): navigation-menu, pagination, menubar, toolbar, command, trigger-menu, tree. Covers AC2, AC4.
+- [ ] T13 (web-ui) Batch D (display and layout): collapsible, separator, meter, resizable, carousel, timeline, waterfall, image-cropper, preferences. Covers AC2, AC4.
 - [ ] T14 (qa) Update `e2e/` for the new pages and run them. Covers AC1–AC10. Done when: `pnpm e2e` passes.
 
 ## Verification

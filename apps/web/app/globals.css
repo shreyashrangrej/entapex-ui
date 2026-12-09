@@ -268,6 +268,42 @@
   }
 }
 
+/* Code blocks: shiki writes both themes' colours as variables; pick one per theme, and number
+   the lines with a counter so copied text stays clean. */
+.code-block pre {
+  width: max-content;
+  min-width: 100%;
+  padding: 1rem 1.25rem 1rem 0;
+  font-family: var(--font-geist-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  background: transparent;
+}
+
+.code-block code {
+  counter-reset: line;
+}
+
+.code-block .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3.25rem;
+  padding-right: 1.25rem;
+  text-align: right;
+  color: var(--faint);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.code-block .shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .code-block .shiki span {
+  color: var(--shiki-dark);
+}
+
 /* Theme switch: the new theme is revealed by a clip-path circle animated from script
    (theme-toggle.tsx), so the default cross-fade is off. While it runs, colour transitions
    are paused so the revealed page is already in its final colours; icons keep moving. */

@@ -2,9 +2,11 @@
 
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/kit/button";
+import { buttonStyles } from "@/components/kit/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/kit/tooltip";
 import { cn } from "@/lib/utils";
 
+/** An icon button that copies text, with a tooltip that confirms it. */
 export function CopyButton({
   text,
   label,
@@ -16,27 +18,32 @@ export function CopyButton({
 }) {
   const [copied, setCopied] = useState(false);
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={copied ? "Copied" : label}
-      className={cn("text-muted-foreground hover:text-foreground", className)}
-      onClick={() => {
-        // shortcut: no message when the clipboard is blocked (insecure origin), the button just stays as is.
-        navigator.clipboard.writeText(text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        });
-      }}
-    >
-      {copied ? (
-        <CheckIcon
-          aria-hidden="true"
-          className="animate-in zoom-in-50 text-brand duration-200 ease-spring"
-        />
-      ) : (
-        <CopyIcon aria-hidden="true" className="animate-in fade-in duration-150" />
-      )}
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        aria-label={copied ? "Copied" : label}
+        className={buttonStyles({
+          variant: "ghost",
+          size: "icon",
+          className: cn("size-8 text-muted-foreground hover:text-foreground", className),
+        })}
+        onClick={() => {
+          // shortcut: no message when the clipboard is blocked (insecure origin), the button just stays as is.
+          navigator.clipboard.writeText(text).then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          });
+        }}
+      >
+        {copied ? (
+          <CheckIcon
+            aria-hidden="true"
+            className="zoom-in-50 animate-in text-brand duration-200 ease-spring"
+          />
+        ) : (
+          <CopyIcon aria-hidden="true" className="fade-in animate-in duration-150" />
+        )}
+      </TooltipTrigger>
+      <TooltipContent>{copied ? "Copied" : "Copy"}</TooltipContent>
+    </Tooltip>
   );
 }

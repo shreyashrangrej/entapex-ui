@@ -12,6 +12,7 @@ import { MenuDemo } from "@/components/demos/menu";
 import { PopoverDemo } from "@/components/demos/popover";
 import { ProgressDemo } from "@/components/demos/progress";
 import { RadioGroupDemo } from "@/components/demos/radio-group";
+import { ScrollAreaDemo } from "@/components/demos/scroll-area";
 import { SegmentedControlDemo } from "@/components/demos/segmented-control";
 import { SelectDemo } from "@/components/demos/select";
 import { SliderDemo } from "@/components/demos/slider";
@@ -21,6 +22,10 @@ import { TextareaDemo } from "@/components/demos/textarea";
 import { ToastDemo } from "@/components/demos/toast";
 import { ToggleGroupDemo } from "@/components/demos/toggle-group";
 import { TooltipDemo } from "@/components/demos/tooltip";
+import { batchA } from "@/lib/registry-batches/a";
+import { batchB } from "@/lib/registry-batches/b";
+import { batchC } from "@/lib/registry-batches/c";
+import { batchD } from "@/lib/registry-batches/d";
 
 export const CATEGORIES = [
   "Actions",
