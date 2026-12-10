@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { ExampleWindow } from "@/components/examples/example-window";
-import { TasksScreen } from "@/components/examples/tasks/tasks-screen";
+import { TasksExample } from "@/components/examples/tasks";
 
 export const metadata: Metadata = {
   title: "Tasks",
-  description:
-    "Issue list with search and select filters, indeterminate bulk selection, row menus, pagination, and a creation dialog.",
+  description: "A sprint's tasks with filters, selection, pagination and a new-task dialog.",
 };
 
-export default function TasksExamplePage() {
+export default function Page() {
   return (
     <ExampleWindow label="Tasks example">
-      <TasksScreen />
+      <TasksExample />
     </ExampleWindow>
   );
 }

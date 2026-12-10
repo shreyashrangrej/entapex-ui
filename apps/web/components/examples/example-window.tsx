@@ -1,21 +1,11 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 
-type ExampleWindowProps = {
-  children: ReactNode;
-  label: string;
-  className?: string;
-};
-
-/** Framed app window shared by every full-screen example. */
-export function ExampleWindow({ children, label, className }: ExampleWindowProps) {
+/** The frame every example screen sits in, so it reads as an app inside the page. */
+export function ExampleWindow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section
       aria-label={label}
-      className={cn(
-        "min-h-[44rem] w-full overflow-hidden rounded-2xl border bg-background shadow-sm",
-        className,
-      )}
+      className="relative w-full overflow-hidden rounded-2xl border bg-background shadow-sm"
     >
       {children}
     </section>

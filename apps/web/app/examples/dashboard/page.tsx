@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { DashboardScreen } from "@/components/examples/dashboard/dashboard-screen";
+import { DashboardExample } from "@/components/examples/dashboard";
 import { ExampleWindow } from "@/components/examples/example-window";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description:
-    "Analytics dashboard with KPI tiles, time-range revenue chart, channel progress bars, and orders table.",
+  description: "Website analytics: visitors, top pages and sources over a chosen range.",
 };
 
-export default function DashboardExamplePage() {
+export default function Page() {
   return (
     <ExampleWindow label="Dashboard example">
-      <DashboardScreen />
+      <DashboardExample />
     </ExampleWindow>
   );
 }
